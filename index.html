@@ -258,7 +258,7 @@
             <li>2位学员课程名额<span class="en">Course enrolment for 2 participants</span></li>
             <li>2天1夜双人共享住宿<span class="en">2D1N shared room for two participants</span></li>
             <li>房型：Harmony Standard Room<span class="en">Harmony Standard Room · en-suite bathroom &amp; bathtub</span></li>
-            <li>床型选择：两张单人床或一张特大双人床<span class="en">Bed configuration: 2 Single Beds or 1 King-size Bed</span></li>
+            <li>床型选择：两张单人床或一张特大双人床<span class="en">Bed arrangement: 2 Single Beds or 1 King-size Bed</span></li>
           </ul>
         </div>
       </div>
@@ -387,7 +387,7 @@
           </select>
         </div>
         <div>
-          <label for="bed">床型 Bed Configuration <span>*</span></label>
+          <label for="bed">床型 Bed Arrangement <span>*</span></label>
           <select id="bed">
             <option value="">Please select 请选择</option>
             <option value="2 Single Beds">2 Single Beds 两张单人床</option>
@@ -439,7 +439,7 @@
 
     const name = $("name").value.trim();
     let pkg = $("package").value;
-    if (isDuo()) pkg += " | Bed: " + $("bed").value;
+    const bed = isDuo() ? $("bed").value : "-";
     const rows = [{
       name: name,
       contact: $("contact").value.trim(),
@@ -447,7 +447,8 @@
       health_issue: $("health").value.trim(),
       slot: $("slot").value,
       meal: $("meal").value,
-      package: pkg
+      package: pkg,
+      bed: bed
     }];
     if (isDuo()) rows.push({                              // 同行学员：单独一行
       name: $("name2").value.trim(),
@@ -456,7 +457,8 @@
       health_issue: $("health2").value.trim(),
       slot: $("slot").value,
       meal: $("meal2").value,
-      package: pkg + " | 同行 Companion of " + name
+      package: pkg + " | 同行 Companion of " + name,
+      bed: bed
     });
     const send = async data => {
       try {
