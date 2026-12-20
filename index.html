@@ -312,6 +312,30 @@
     <h2>立即报名</h2><span class="en">Register</span>
     <form id="f" novalidate>
       <div>
+        <label for="name">Name 名字 <span>*</span></label>
+        <input id="name" name="name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="contact">Contact 联系号码 <span>*</span></label>
+        <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="例如 0123456789" required>
+      </div>
+      <div>
+        <label for="gender">Gender 性别 <span>*</span></label>
+        <select id="gender" name="gender" required>
+          <option value="">Please select</option>
+          <option value="Female">Female 女</option>
+          <option value="Male">Male 男</option>
+        </select>
+      </div>
+      <div>
+        <label for="health">Health Issue 想调理/改善的地方 <span>*</span></label>
+        <textarea id="health" name="health_issue" required></textarea>
+      </div>
+      <div>
+        <label for="slot">Slot 场次 <span>*</span></label>
+        <select id="slot" name="slot" required><option value="">Please select</option></select>
+      </div>
+      <div>
         <label for="package">Package 配套 <span>*</span></label>
         <select id="package" name="package" required>
           <option value="">Please select 请选择</option>
@@ -337,30 +361,6 @@
           </select>
           <span class="en">视房间供应情况而定 Subject to room availability</span>
         </div>
-      </div>
-      <div>
-        <label for="name">Name 名字 <span>*</span></label>
-        <input id="name" name="name" autocomplete="name" required>
-      </div>
-      <div>
-        <label for="contact">Contact 联系号码 <span>*</span></label>
-        <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="例如 0123456789" required>
-      </div>
-      <div>
-        <label for="gender">Gender 性别 <span>*</span></label>
-        <select id="gender" name="gender" required>
-          <option value="">Please select</option>
-          <option value="Female">Female 女</option>
-          <option value="Male">Male 男</option>
-        </select>
-      </div>
-      <div>
-        <label for="health">Health Issue 想调理/改善的地方 <span>*</span></label>
-        <textarea id="health" name="health_issue" required></textarea>
-      </div>
-      <div>
-        <label for="slot">Slot 场次 <span>*</span></label>
-        <select id="slot" name="slot" required><option value="">Please select</option></select>
       </div>
       <div>
         <label for="meal">Meal 膳食 <span>*</span></label>
