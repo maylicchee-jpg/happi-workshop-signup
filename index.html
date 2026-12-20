@@ -45,6 +45,7 @@
   .dark h3{color:var(--gold);font-size:18px;margin-bottom:2px}
   .dark p{margin:6px 0 0;color:#D9D2C2;font-size:15px}
   .dark .en{color:#B9C4BB}
+  .dark .hl{aspect-ratio:4/3;margin-bottom:14px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
   .list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
   .list li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -53,6 +54,12 @@
   .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
   .details div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
   .details b{display:block;color:var(--forest)}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .tl li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 10px;border-radius:10px;font-size:15px}
+  .tl li.hi{background:#EEF3DC}
+  .tl b{color:var(--forest);font-variant-numeric:tabular-nums}
+  .tl i{display:block;font-style:normal;color:var(--mute);font-size:.93em}
   .pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
   .pkg{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
   .pkg .pic{height:190px}
@@ -151,10 +158,10 @@
     <div class="dark">
       <h2>🌿 课程特色</h2><span class="en" style="text-align:center;margin-bottom:24px">Retreat Highlights</span>
       <div class="cards" style="gap:24px">
-        <div><h3>高山原始森林 · 沉浸式学习<span class="en">Immersive Learning in Nature</span></h3><p>远离城市喧嚣，在宁静的高山原始森林中学习、练习与休息，让自然成为身心放松的伙伴。<span class="en">Learn, practise and unwind in a tranquil mountain rainforest, surrounded by the calming presence of nature.</span></p></div>
-        <div><h3>Penny 老师亲授 · 实操指导<span class="en">Personal Guidance by Penny</span></h3><p>结合音疗知识、实际示范与亲身练习，由 Penny 老师循序渐进地指导，掌握颂钵的运用技巧。<span class="en">Learn directly from Penny through sound healing knowledge, practical demonstrations, hands-on exercises and personalised guidance.</span></p></div>
-        <div><h3>10人精致小班制<span class="en">Exclusive Small-Group Learning</span></h3><p>每场仅限10位学员，保留充足的实操与交流空间，让每位学员获得更细致的指导。<span class="en">Limited to 10 participants per session, allowing ample practice time, meaningful interaction and individual attention.</span></p></div>
-        <div><h3>晨间森林漫步 · 自然连接<span class="en">Morning Forest Walk &amp; Grounding Experience</span></h3><p>在清晨的森林里唤醒感官，感受自然的气息，让身心回归自然节奏。<span class="en">Awaken your senses through a morning forest walk and grounding experience, reconnecting with the gentle rhythm of nature.</span></p></div>
+        <div><div class="photo hl"><img src="images/hall.jpg" alt="高山原始森林" loading="lazy"></div><h3>高山原始森林 · 沉浸式学习<span class="en">Immersive Learning in Nature</span></h3><p>远离城市喧嚣，在宁静的高山原始森林中学习、练习与休息，让自然成为身心放松的伙伴。<span class="en">Learn, practise and unwind in a tranquil mountain rainforest, surrounded by the calming presence of nature.</span></p></div>
+        <div><div class="photo hl"><img src="images/gong.jpg" alt="颂钵实操指导" loading="lazy"></div><h3>Penny 老师亲授 · 实操指导<span class="en">Personal Guidance by Penny</span></h3><p>结合音疗知识、实际示范与亲身练习，由 Penny 老师循序渐进地指导，掌握颂钵的运用技巧。<span class="en">Learn directly from Penny through sound healing knowledge, practical demonstrations, hands-on exercises and personalised guidance.</span></p></div>
+        <div><div class="photo hl"><img src="images/hero.jpg" alt="小班课堂" loading="lazy"></div><h3>10人精致小班制<span class="en">Exclusive Small-Group Learning</span></h3><p>每场仅限10位学员，保留充足的实操与交流空间，让每位学员获得更细致的指导。<span class="en">Limited to 10 participants per session, allowing ample practice time, meaningful interaction and individual attention.</span></p></div>
+        <div><div class="photo hl"><img src="images/nature.jpg" alt="晨间森林" loading="lazy"></div><h3>晨间森林漫步 · 自然连接<span class="en">Morning Forest Walk &amp; Grounding Experience</span></h3><p>在清晨的森林里唤醒感官，感受自然的气息，让身心回归自然节奏。<span class="en">Awaken your senses through a morning forest walk and grounding experience, reconnecting with the gentle rhythm of nature.</span></p></div>
       </div>
     </div>
   </section>
@@ -185,6 +192,34 @@
       <div><b>🌿 课程时长 Duration</b>2 Days 1 Night</div>
       <div><b>📍 地点 Venue</b>Happi Village, Kampung Janda Baik</div>
       <div><b>👥 人数 Group Size</b>仅限10位学员<span class="en">Limited to 10 participants</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗓 课程流程</h2><span class="en">Programme Schedule</span>
+    <div class="days">
+      <div class="card">
+        <h3>DAY 1<span class="en">Learning · Experiencing · Reconnecting</span></h3>
+        <ul class="tl">
+          <li><b>9:30 AM</b><span>抵达与签到<i>Arrival &amp; Registration</i></span></li>
+          <li class="hi"><b>10:00 AM</b><span>颂钵自我疗愈课程开始<i>Singing Bowl Self-Healing Class Begins</i></span></li>
+          <li><b>12:00 PM</b><span>素食午餐<i>Vegan Lunch</i></span></li>
+          <li class="hi"><b>1:00 PM</b><span>下午课程继续<i>Afternoon Session Resumes</i></span></li>
+          <li><b>3:30 PM</b><span>茶歇与入住房间<i>Tea Break &amp; Room Check-in</i></span></li>
+          <li class="hi"><b>4:30 PM</b><span>课程继续<i>Session Resumes</i></span></li>
+          <li><b>6:30 PM</b><span>素食晚餐与休息<i>Vegan Dinner &amp; Relaxation</i></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>DAY 2<span class="en">Nature · Reflection · Integration</span></h3>
+        <ul class="tl">
+          <li class="hi"><b>6:45 AM</b><span>晨间森林漫步与自然连接<i>Morning Forest Walk &amp; Grounding Experience</i></span></li>
+          <li><b>8:30 AM</b><span>早餐<i>Breakfast</i></span></li>
+          <li class="hi"><b>10:00 AM</b><span>问答、分享与个人整合<i>Q&amp;A, Sharing &amp; Personal Integration</i></span></li>
+          <li><b>11:30 AM</b><span>颁发结业证书<i>Certificate Presentation</i></span></li>
+          <li><b>12:00 PM</b><span>课程结束与离开<i>Closing &amp; Departure</i></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
