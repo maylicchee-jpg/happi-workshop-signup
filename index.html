@@ -324,6 +324,10 @@
           <input id="name2" autocomplete="off">
         </div>
         <div>
+          <label for="contact2">第二位学员电话 2nd Participant Contact <span>*</span></label>
+          <input id="contact2" type="tel" inputmode="tel" autocomplete="off" placeholder="例如 0123456789">
+        </div>
+        <div>
           <label for="bed">床型 Bed Configuration <span>*</span></label>
           <select id="bed">
             <option value="">Please select 请选择</option>
@@ -395,7 +399,7 @@
   const isDuo = () => $("package").value.startsWith("B");
   $("package").addEventListener("change", () => {
     $("duo").classList.toggle("on", isDuo());
-    $("name2").required = isDuo(); $("bed").required = isDuo();
+    $("name2").required = isDuo(); $("contact2").required = isDuo(); $("bed").required = isDuo();
   });
 
   function show(kind, text){ const m = $("msg"); m.className = kind; m.textContent = text; m.scrollIntoView({block:"nearest"}); }
@@ -407,11 +411,11 @@
     if (!f.checkValidity()) { f.reportValidity(); return; }
     if (WEBHOOK_URL.startsWith("PASTE_")) { show("err", "报名功能尚未连接，请联系主办方。"); return; }
 
-    let name = $("name").value.trim(), pkg = $("package").value;
-    if (isDuo()) { name += " + " + $("name2").value.trim(); pkg += " | Bed: " + $("bed").value; }
+    let name = $("name").value.trim(), contact = $("contact").value.trim(), pkg = $("package").value;
+    if (isDuo()) { name += " + " + $("name2").value.trim(); contact += " / " + $("contact2").value.trim(); pkg += " | Bed: " + $("bed").value; }
     const data = {
       name: name,
-      contact: $("contact").value.trim(),
+      contact: contact,
       gender: $("gender").value,
       health_issue: $("health").value.trim(),
       slot: $("slot").value,
