@@ -353,6 +353,27 @@
           <input id="contact2" type="tel" inputmode="tel" autocomplete="off" placeholder="例如 0123456789">
         </div>
         <div>
+          <label for="gender2">第二位学员性别 2nd Participant Gender <span>*</span></label>
+          <select id="gender2">
+            <option value="">Please select</option>
+            <option value="Female">Female 女</option>
+            <option value="Male">Male 男</option>
+          </select>
+        </div>
+        <div>
+          <label for="health2">第二位学员想调理/改善的地方 2nd Participant Health Issue <span>*</span></label>
+          <textarea id="health2"></textarea>
+        </div>
+        <div>
+          <label for="meal2">第二位学员膳食 2nd Participant Meal <span>*</span></label>
+          <select id="meal2">
+            <option value="">Please select</option>
+            <option value="Non Vegetarian 荤食">Non Vegetarian 荤食</option>
+            <option value="Vegetarian + Egg 蛋奶素">Vegetarian + Egg 蛋奶素</option>
+            <option value="Pure Vegan 无五辛纯素">Pure Vegan 无五辛纯素</option>
+          </select>
+        </div>
+        <div>
           <label for="bed">床型 Bed Configuration <span>*</span></label>
           <select id="bed">
             <option value="">Please select 请选择</option>
@@ -400,7 +421,7 @@
   const isDuo = () => $("package").value.startsWith("B");
   $("package").addEventListener("change", () => {
     $("duo").classList.toggle("on", isDuo());
-    $("name2").required = isDuo(); $("contact2").required = isDuo(); $("bed").required = isDuo();
+    ["name2","contact2","gender2","health2","meal2","bed"].forEach(id => $(id).required = isDuo());
   });
 
   function show(kind, text){ const m = $("msg"); m.className = kind; m.textContent = text; m.scrollIntoView({block:"nearest"}); }
@@ -412,19 +433,28 @@
     if (!f.checkValidity()) { f.reportValidity(); return; }
     if (WEBHOOK_URL.startsWith("PASTE_")) { show("err", "报名功能尚未连接，请联系主办方。"); return; }
 
-    let name = $("name").value.trim(), contact = $("contact").value.trim(), pkg = $("package").value;
-    if (isDuo()) { name += " + " + $("name2").value.trim(); contact += " / " + $("contact2").value.trim(); pkg += " | Bed: " + $("bed").value; }
-    const data = {
+    const name = $("name").value.trim();
+    let pkg = $("package").value;
+    if (isDuo()) pkg += " | Bed: " + $("bed").value;
+    const rows = [{
       name: name,
-      contact: contact,
+      contact: $("contact").value.trim(),
       gender: $("gender").value,
       health_issue: $("health").value.trim(),
       slot: $("slot").value,
       meal: $("meal").value,
       package: pkg
-    };
-    const btn = $("btn"); btn.disabled = true; btn.textContent = "提交中…";
-    try {
+    }];
+    if (isDuo()) rows.push({                              // 同行学员：单独一行
+      name: $("name2").value.trim(),
+      contact: $("contact2").value.trim(),
+      gender: $("gender2").value,
+      health_issue: $("health2").value.trim(),
+      slot: $("slot").value,
+      meal: $("meal2").value,
+      package: pkg + " | 同行 Companion of " + name
+    });
+    const send = async data => {
       try {
         const r = await fetch(WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
         if (!r.ok) throw new Error("http " + r.status);
@@ -432,6 +462,10 @@
         // 若浏览器因跨域拦截，改用 no-cors 再发一次（无法读取回应，但数据会送达）
         await fetch(WEBHOOK_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(data)});
       }
+    };
+    const btn = $("btn"); btn.disabled = true; btn.textContent = "提交中…";
+    try {
+      for (const r of rows) await send(r);
       f.reset(); $("duo").classList.remove("on");
       show("ok", "报名已收到，谢谢你！我们会尽快联系你确认。请记得汇款并把凭证发给我们。 Thank you! Your registration is received. Please transfer and send us the slip.");
     } catch (err) {
